@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Christmas Rush Runner</title>
+<meta name="claude:search" content="A 3D Christmas endless runner game. Dodge trains, cars and snowmen on snowy railway tracks and roads, collect stars and power-ups. Arcade style, similar to Subway Surfers.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="hud"><div class="hp"><b id="sc">0 m</b></div><div class="hp"><span id="pw"></span><b id="co">0</b><span class="gc"></span></div></div>
+<div id="zone"></div><div id="pop"></div>
+<button id="hb">🛹 3</button><button id="sl">🦌</button><button id="pz">⏸</button>
+<div id="hurt"></div><div id="nums"></div>
+<div id="arena"><div><div class="boss"><b id="bn">👹 Frost Krampus</b><div class="bar"><i id="bhp"></i></div></div><div id="combo"></div></div><div id="warn"></div>
+<div><div class="bar g"><i id="php"></i></div><div class="bar e"><i id="eng"></i></div>
+<div id="items"></div><div class="pad"><button data-a="l">◀</button><button data-a="u">⤒</button><button data-a="r">▶</button><button id="blk">🛡️</button><button id="pow">⚡</button><button id="atk">⚔️ ATTACK</button></div></div></div>
+<div id="alert">⚠️ READY TO FIGHT THE MONSTER! ⚠️</div>
+<div id="how"><div class="card"><h2>⚔️ HOW TO FIGHT</h2><ol>
+<li>A <b>red lane</b> glows → tap ◀ ▶ (or swipe) to dodge sideways.</li>
+<li>A <b>red wave</b> sweeps in → tap ⤒ to jump over it.</li>
+<li>A <b>fireball</b> flies at you → tap 🛡️ just before it hits for a PERFECT block: the monster is stunned and takes 2x damage!</li>
+<li>Tap ⚔️ ATTACK again and again. Combos add bonus damage and fill the ⚡ meter.</li>
+<li>When ⚡ is full, tap it for a huge ULTIMATE hit.</li>
+<li>Win to earn ⭐50 and keep running!</li></ol>
+<p id="hcnt"></p><button id="hgo">✔ GOT IT — FIGHT!</button></div></div>
+<div id="armory"><div class="card"><div id="adarm" class="adin"><small>📢 Advertising</small><p></p><a target="_blank" rel="noopener noreferrer"></a></div><h2>⚔️ Weapon Shop</h2><p id="wal"></p><div id="weps" class="grid"></div><button id="fgo">🔥 To Battle!</button></div></div>
+<div id="menu">
+<div id="main">
+<div class="top"><span class="pill">⭐ <b class="wc"></b><button data-o="upg">+</button></span><span class="pill">🛹 <b class="wb"></b></span><button id="gs">G Sign in</button><button class="ic" id="gear">⚙️</button></div>
+<h1 class="logo">CHRISTMAS<br><span>RUSH</span></h1>
+<div class="side l"><button class="ic" id="gift">🎁<small>Daily</small></button><button class="ic">🏆<small id="bs"></small></button></div>
+<div class="side r"><button class="ic" data-o="suit">👕<small>Outfit</small></button><button class="ic" data-o="bd">🛹<small>Board</small></button></div>
+<div id="plays"><button id="play">PLAY GAME<small>Play and complete Missions</small></button><button id="mis">🗺️ MISSIONS<i id="mdot"></i></button><button id="pfree">PLAY FREE<small>Only running</small></button></div>
+<div class="nav"><button data-o="ch">🧒<b>ME</b></button><button data-o="upg">🛍️<b>SHOP</b></button><button data-o="bd">🛹<b>BOARDS</b></button><button id="opb">⚙️<b>SETTINGS</b></button></div>
+</div>
+<div id="dlg" class="pop"><p id="msg"></p><button id="go" class="big green"></button><button id="hm" class="big blue">🏠 Menu</button></div>
+<div id="signbox"><div class="gs-row"><b>G</b><b>G</b><b>G</b><b>G</b></div><h3>🎄 Sign in!</h3><p>Sign in with your Google account and join the Christmas Rush family 🎅</p>
+<button id="gbtn"><span class="gcol">G</span> Sign in with Google</button><button id="sx">✕ Later</button></div>
+<div id="adbox"><small>📢 Advertising</small><p id="adtext"></p><a id="adlink" target="_blank" rel="noopener noreferrer"></a></div>
+<button id="adm">📢 Ads</button>
+<div id="admin"><h3>📢 Ad Manager (max 15)</h3><div id="slots"></div><button id="adx">✕ Close</button></div>
+<div id="mdone" class="pop"><h2>🎉 MISSION COMPLETE!</h2><p id="mdt"></p><p id="mdp"></p><button id="mdg" class="big green">GET IT</button></div>
+<div id="mapbox" class="pop"><h2>🎄 CHRISTMAS MISSIONS</h2><div id="mapsvg"></div><p id="mapnote"></p><button id="mapx" class="big blue">✕ CLOSE</button></div>
+<div id="card"><canvas id="cardcv"></canvas><div class="row"><button id="cdl">⬇ DOWNLOAD</button><button id="csh">📤 SHARE</button><button id="cx">✕ CLOSE</button></div></div>
+<div id="locker">
+<div class="top"><span class="pill">⭐ <b class="wc"></b></span><span class="pill">🛹 <b class="wb"></b></span></div>
+<div class="who"><h2 id="nm"></h2><small id="sub"></small></div>
+<div class="sheet"><button id="act" class="big green"></button><div id="tiles"></div>
+<div class="tabs"><button data-t="ch">Characters</button><button data-t="suit">Outfits</button><button data-t="bd">Boards</button><button data-t="upg">Upgrades</button><button data-t="fi">Gear</button><button data-t="rd">Rides</button></div>
+<button id="x">✕</button></div></div>
+<div id="opt" class="pop"><h2>⚙️ Settings</h2><div id="set">
+<label>🎵 Music <input type="range" id="mv" min="0" max="10"></label>
+<label>🔔 Sound <input type="range" id="sv" min="0" max="10" step="0.5"></label>
+<label>❄️ Snow <input type="checkbox" id="snow"></label>
+<label>✨ HD graphics <input type="checkbox" id="hd"></label></div>
+<div class="links"><div>💖 If you love this game ➜ <button id="dnb" class="mini heart">🎁 Donate for more</button></div>
+<div>📢 Promote your Ad on the game: <a class="mini" href="https://t.me/HansaForge" target="_blank" rel="noopener noreferrer">✉️ Contact Us</a></div>
+<div><button id="pvb" class="mini">🔒 Privacy Policy</button></div></div>
+<button id="ok" class="big green">✔ OK</button></div>
+<div id="donate" class="pop"><h2>Donate with crypto</h2><div class="sub">Share the Christmas joy 🎅</div><div class="bl">BINANCE ID</div><div id="bid">824385234</div>
+<button id="bcopy" class="big green">📋 Copy ID</button><div class="thx">Thank you ❤️</div><div class="wish">Merry Christmas &amp; Happy New Year! 🎄</div><button id="dx" class="big blue">✕ CLOSE</button></div>
+<div id="privacy" class="pop"><h2>🔒 Privacy Policy</h2><div id="pvtxt">
+<p><small>Christmas Rush · Last updated: December 2026</small></p>
+<h4>1. What we collect</h4><ul><li>If you tap “Sign in with Google”, Google (Firebase Authentication) gives the game your name, e-mail address and profile photo. The name is only used to greet you and to print your Christmas wish card.</li><li>Your game progress (coins, outfits, boards, best score, settings) is saved only on your own device (browser storage). It is not uploaded to our servers.</li></ul>
+<h4>2. Advertising</h4><p>The game shows small ads from advertisers. Ad texts and links are stored in our database (Google Firestore) and are the same for every player. We do not use your personal data to target ads and we do not sell your data. When you tap an ad link, you leave the game and the advertiser’s own website and privacy policy apply.</p>
+<h4>3. Third-party services</h4><p>The game uses Google Firebase (sign-in and ad database), Google Fonts and cdnjs (game libraries). These services may process technical data such as your IP address, as described in their own privacy policies.</p>
+<h4>4. Donations</h4><p>Donations are voluntary and made by crypto transfer on Binance. The game never asks for or stores your wallet, card or payment details.</p>
+<h4>5. Children</h4><p>The game is made for everyone, but we do not knowingly collect personal information from children under 13. Children should use sign-in only with a parent’s permission.</p>
+<h4>6. Your choices</h4><p>You can sign out at any time, and you can erase your saved progress by clearing this site’s data in your browser. To ask about your data, contact us.</p>
+<h4>7. Changes</h4><p>We may update this policy. The date above will change when we do.</p>
+<h4>8. Contact</h4><p>Telegram: t.me/HansaForge</p></div>
+<button id="pvx" class="big blue">✕ CLOSE</button></div>
+</div>
+<div id="adrun"><small>📢 Advertising</small><p></p><span></span></div>
+
+
+
+
+
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

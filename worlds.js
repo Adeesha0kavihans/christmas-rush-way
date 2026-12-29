@@ -1,0 +1,2 @@
+export const ZONES=[['🚂 Snowy Rail Line','rail','forest'],['🌋 Snow Volcanoes','road','lava'],['🎄 Christmas Town','road','town'],['🌲 Pine Forest','road','forest'],['🚉 Light Station','rail','town'],['🍭 Candy Land','road','candy'],['🌉 Ice Bridge','rail','bridge'],['🛖 Igloo Village','road','igloo'],['🎡 Christmas Carnival','road','fair'],
+['🧸 Santa Toy Factory','rail','toy'],['🧊 Frozen Lake','road','lake'],['💎 Crystal Mountains','rail','crystal']];
